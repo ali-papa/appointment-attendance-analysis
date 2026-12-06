@@ -14,14 +14,14 @@ people as unreliable).
 
 ## Setup
 
-```
+```bash
 pip install -r requirements.txt
 jupyter notebook
 ```
 
 ## Attendance rate definition
 
-```
+```text
 attendance_rate = Attended / (Attended + Missed)
 ```
 
