@@ -1,0 +1,11 @@
+check_id,stage,issue,records_affected,decision,rows_after,reason
+DQ-01,02a (Person 2),Exact duplicate rows,120,Removed,8080,Identical appointment records inflate counts and distort attendance rates.
+DQ-02,02a (Person 2),Leading/trailing whitespace in status,167,Trimmed in place,8080,Extra spaces split identical categories into separate values.
+DQ-03,02a (Person 2),Missing status values (after deduplication),203,Labeled as 'Unknown' in 02a,8080,Flagged missing outcomes temporarily before final exclusion in Stage 02b (204 raw; 1 removed with exact duplicates).
+DQ-04,02b (Person 3),"Inconsistent letter casing in status (e.g., attended, ATTENDED)",310,Standardized to Title Case,8080,"Ensures all status labels match official definitions (Attended, Missed, Cancelled, Rescheduled)."
+DQ-05,02b (Person 3),"Inconsistent letter casing in appointment_type (e.g., inquiry)",324,Standardized to Title Case,8080,Prevents category fragmentation when grouping by appointment type.
+DQ-06,02b (Person 3),Unparseable booking_date or scheduled_date,0,Verified (none found),8080,All date strings parsed cleanly to valid datetime values.
+DQ-07,02b (Person 3),Impossible date order (booking_date > scheduled_date),49,Removed,8031,An appointment cannot be booked after its scheduled date (negative lead_time_days).
+DQ-08,02b (Person 3),Invalid scheduled_time outside office slots (09:00-15:45),0,Verified (none found),8031,All scheduled times fall within valid 15-minute office slots.
+DQ-09,02b (Person 3),"Same-slot near-duplicate bookings (same client, date, time, type; different ID)",80,Removed duplicates (kept earliest appointment_id),7951,Prevents double-counting the same appointment visit across downstream analyses.
+DQ-10,02b (Person 3),Unresolved 'Unknown' status records (originally missing status),200,Excluded from clean dataset,7751,"Appointments without a known outcome cannot be classified into Attended, Missed, Cancelled, or Rescheduled."
