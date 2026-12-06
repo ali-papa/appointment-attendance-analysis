@@ -63,8 +63,7 @@ stage to clean up.
 
 These are **not** bugs — they were deliberately introduced so Stage 02
 (Person 2 and Person 3) has real, realistic problems to find, decide on,
-and document. Counts (out of 8,000 base records, before the duplicate rows
-below were appended):
+and document. Counts reflect the rows affected at each stage of generation. The first three issues were planted in the 8,000 base records before duplication. Duplicate and near-duplicate rows were then appended, and impossible date orderings were planted afterward in the combined dataset.
 
 | Issue | Rows affected |
 |---|---|
@@ -79,10 +78,7 @@ Final row count after duplication: **8,200**.
 
 ## 5. Privacy note
 
-All identifiers are synthetic and pseudonymous. The notebook asserts
-programmatically that none of the forbidden personal-data column names
-(name, phone, email, address, national ID) are present before saving the
-file.
+All identifiers are synthetic and pseudonymous. The notebook checks programmatically that no columns with forbidden personal-data names (such as name, phone, email, address, or national ID) are present. It does not perform a full scan of cell values for personal information.
 
 ## 6. Scope note
 
